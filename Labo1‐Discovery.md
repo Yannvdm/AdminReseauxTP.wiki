@@ -11,7 +11,7 @@
 * stuVmNet : Segment réseau dédié aux machines virtuelles.
 * stuMgm : Réseau de management pour les opérations d'administration depuis le serveur de gestion.
 * jmps0001 : Serveur de gestion (Jump Server) permettant l'administration distante et sécurisée de l'infrastructure.
-* hyps0501 : Hyperviseur hébergeant les machines virtuelles.
+* hyps0501 : Hyperviseur hébergeant les machines virtuelles. `Adresse IP : 172.31.80.12`
 * VM : Machines virtuelles déployées sur l'hyperviseur, connectées au réseau « stuVmNet ».
 
 
