@@ -3,14 +3,14 @@
 <img width="789" height="553" alt="schema" src="https://github.com/user-attachments/assets/924a16fc-2618-4e4f-800f-54a90cc8ab22" />
 
 ### Legend
-* Internet : Représente l'accès public mondial.
+* Internet : Représente Internet.
 * fwnu0001 : Pare-feu principal assurant la protection de la connexion Internet vers le réseau interne.
-* stuWan : Réseau WAN intermédiaire utilisé pour la communication sécurisée via firewall.
-* fwns0501 : Pare-feu secondaire protégeant le segment réseau pour les machines virtuelles.
-* stuVmNet : Segment réseau dédié aux machines virtuelles.
-* jmps0001 : Serveur de gestion (Jump Server) permettant l'administration distante et sécurisée de l'infrastructure.
-* stuMgm : Réseau de management pour les opérations d'administration depuis le serveur de gestion.
 * hyp-01 : Host physique global contenant l'ensemble de l'infrastructure virtualisée.
+* stuWan : Réseau WAN intermédiaire utilisé pour la communication sécurisée via firewall.
+* fwns0501 : Pare-feu secondaire protégeant le segment réseau pour les machines virtuelles et Management.
+* stuVmNet : Segment réseau dédié aux machines virtuelles.
+* stuMgm : Réseau de management pour les opérations d'administration depuis le serveur de gestion.
+* jmps0001 : Serveur de gestion (Jump Server) permettant l'administration distante et sécurisée de l'infrastructure.
 * hyps0501 : Hyperviseur hébergeant les machines virtuelles.
 * VM : Machines virtuelles déployées sur l'hyperviseur, connectées au réseau « stuVmNet ».
 
