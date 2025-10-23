@@ -1,8 +1,9 @@
 # Presentation of our infrastructure
 
-<img width="978" height="744" alt="image" src="https://github.com/user-attachments/assets/4c24f3d0-2a81-45d4-847f-65efe8c0076a" />
+<img width="789" height="553" alt="schema" src="https://github.com/user-attachments/assets/924a16fc-2618-4e4f-800f-54a90cc8ab22" />
 
 ### Legend
+
 
 
 
