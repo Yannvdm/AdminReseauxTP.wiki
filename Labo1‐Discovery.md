@@ -1,3 +1,4 @@
+Yann Vandermeulen, Khasan Aktamirov, Xavier devis, Arnaud Roquet
 # Presentation of our infrastructure
 
 <img width="789" height="553" alt="schema" src="https://github.com/user-attachments/assets/924a16fc-2618-4e4f-800f-54a90cc8ab22" />
