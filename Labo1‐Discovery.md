@@ -1,7 +1,7 @@
 Yann Vandermeulen, Khasan Aktamirov, Xavier Devis, Arnaud Roquet
 # Presentation of our infrastructure
 
-<img width="789" height="553" alt="schema" src="https://github.com/user-attachments/assets/924a16fc-2618-4e4f-800f-54a90cc8ab22" />
+<img width="1005" height="686" alt="Capture d'écran 2025-10-24 094510" src="https://github.com/user-attachments/assets/916019fa-3e28-4e0e-9831-98f9d745e815" />
 
 ### Legend
 * Internet : Représente Internet.
