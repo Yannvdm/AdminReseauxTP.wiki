@@ -4,17 +4,16 @@ Yann Vandermeulen, Khasan Aktamirov, Xavier Devis, Arnaud Roquet
 <img width="1005" height="686" alt="Capture d'écran 2025-10-24 094510" src="https://github.com/user-attachments/assets/916019fa-3e28-4e0e-9831-98f9d745e815" />
 
 ### Legend
-* Internet : Représente Internet.
-* fwnu0001 : Pare-feu principal assurant la protection de la connexion Internet vers le réseau interne.
-* hyp-01 : Host physique global contenant l'ensemble de l'infrastructure virtualisée.
-* stuWan : Réseau WAN intermédiaire utilisé pour la communication sécurisée via firewall.
-* fwns0501 : Pare-feu secondaire protégeant le segment réseau pour les machines virtuelles et Management.
-* stuVmNet : Segment réseau dédié aux machines virtuelles.
-* stuMgm : Réseau de management pour les opérations d'administration depuis le serveur de gestion.
-* jmps0001 : Serveur de gestion (Jump Server) permettant l'administration distante et sécurisée de l'infrastructure.
-* hyps0501 : Hyperviseur hébergeant les machines virtuelles. `Adresse IP : 172.31.80.12`
-* VM : Machines virtuelles déployées sur l'hyperviseur, connectées au réseau « stuVmNet ».
-
+* Internet: Represents the Internet.
+* fwnu0001: Main firewall ensuring protection of the Internet connection to the internal network.
+* hyp-01: Global physical host containing the entire virtualized infrastructure.
+* stuWan: Intermediate WAN network used for secure communication through the firewall.
+* fwns0501: Secondary firewall protecting the network segment for virtual machines and management.
+* stuVmNet: Network segment dedicated to virtual machines.
+* stuMgm: Management network for administrative operations from the management server.
+* jmps0001: Management server (Jump Server) allowing remote and secure administration of the infrastructure.
+* hyps0501: Hypervisor hosting virtual machines. IP Address: 172.31.80.12
+* VM: Virtual machines deployed on the hypervisor, connected to the "stuVmNet" network.
 
 
 # Pfsense :
