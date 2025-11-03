@@ -59,6 +59,33 @@ Configure the migration setting to use our `migration` bridge
 
 <img width="562" height="39" alt="image" src="https://github.com/user-attachments/assets/7c0e5ea7-d7ac-4005-a9c3-525e67dc03a5" />
 
+## ISCSI Configuration
+
+The iscsi has been configured with the `10.250.0.203` ip address for our group `12`
+
+<img width="723" height="299" alt="image" src="https://github.com/user-attachments/assets/c3e39801-6f7d-48df-9fdb-49e7db21469e" />
+
+## LVM Configuration
+
+We then proceeded to setup the LVM with our ISCI as our base storage and our allocated group base volume `12` with the `shared` option enabled
+
+<img width="716" height="410" alt="image" src="https://github.com/user-attachments/assets/180b9f99-3a80-403f-93c1-696313b19b2c" />
+
+# Validation
+
+With the two VM that are functioning correctly and can ping each other, we are going to try and migrate the second VM
+
+Functioning ping before migration :
+
+<img width="1492" height="908" alt="image" src="https://github.com/user-attachments/assets/714edf4b-edf5-4d67-93cc-3a81617f73aa" />
+
+Functioning ping during and after migration : 
+
+<img width="2361" height="929" alt="image" src="https://github.com/user-attachments/assets/62ea08d3-cdb3-4664-a452-c624b264dd9e" />
+
+It works !
+
+
 
 
 
