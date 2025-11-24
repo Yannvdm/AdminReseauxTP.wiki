@@ -35,7 +35,7 @@ Before starting, ensure you have space for the ISOs and VMs.
 ### Network Topology
 We will use a specific VLAN to isolate our AD environment.
 * **Hypervisor:** hyps1201
-* **VLAN ID:** [Your VLAN ID, e.g., 60]
+* **VLAN ID:** 120, 110
 * **Subnet:** `192.168.x.0/24` (Replace x with your assigned subnet)
 
 | Machine Role | OS | IP Address | DNS Server |
