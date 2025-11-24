@@ -8,7 +8,7 @@
 We will continue to build an Active Directory in this lab from our initial setup. The task involves connecting our two Proxmox servers to act as one entity and setting up shared storage to enable advanced features like live migration.
 
 ## Infrastructure Overview
-Describe the network setup here. You can add a diagram image below:
+same as last time. we just replaced the VM by two VM windows server. One is domain controler and the other is client.
 ![Diagram Description](https://github.com/user-attachments/assets/8248498c-2e84-4cf5-b882-b8b613bc5ab9)
 
 ## Core Concepts
