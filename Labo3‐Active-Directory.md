@@ -111,12 +111,67 @@ Move to the **Client VM**.
     * **Gateway:** (Leave empty if no router, or use your gateway)
     * **Preferred DNS:** `192.168.x.10` (**Crucial Step**: This points to your Server).
 
-### 5.2 Connectivity Test
-Open CMD and ping the server:
-```powershell
-ping 192.168.x.10
-ping labo.local
+### 5.2 Connectivity Test (Ping & DNS)
+Before attempting to join the domain, strict network connectivity must be established.
 
+1.  Open **Command Prompt (CMD)** on the Client VM.
+2.  Test connection to the Server's IP:
+    ```powershell
+    ping 192.168.x.10
+    ```
+3.  **Crucial Step:** Test DNS resolution. Ping the domain name directly:
+    ```powershell
+    ping labo.local
+    ```
+    * **Success:** The ping replies with the IP address of your server (`192.168.x.10`).
+    * **Failure:** If it says "Request timed out" or "Host not found", check your **Preferred DNS** setting in the network adapter (Step 5.1). It *must* be the Server's IP.
+
+> **Tip:** If the ping works by IP but fails by name, your Client is not querying the AD Server for names. Fix the DNS IP on the client network adapter.
+
+### 5.3 Joining the Domain
+Once connectivity is confirmed, join the Client to the domain.
+
+1.  On the Client, right-click the **Start Button** and select **System**.
+2.  On the right side (or bottom), click **Advanced system settings**.
+3.  Go to the **Computer Name** tab and click the **Change...** button.
+4.  Under "Member of", select **Domain**.
+5.  Type your domain name (e.g., `labo.local`) and press **OK**.
+6.  **Authentication Prompt:** A window will pop up asking for credentials.
+    * **User:** `Administrator`
+    * **Password:** (The password you set for the Domain Controller Administrator).
+7.  If successful, you will see a message: *"Welcome to the labo.local domain."*
+8.  Click OK. You will be prompted to **Restart** the machine. Do it immediately.
+
+---
+
+## 6. Phase 4: Verification & Login
+
+After the Client VM reboots, you need to verify that the Active Directory integration works by logging in with a domain user (not a local account).
+
+### 6.1 Logging in as a Domain User
+1.  On the login screen, do **not** log in as the local user (e.g., "User" or "Admin").
+2.  Click **Other User** in the bottom left corner.
+3.  In the user field, type the account created in Phase 2:
+    * Format: `DomainName\UserName` (e.g., `LABO\john.doe`)
+    * Or simply: `john.doe@labo.local`
+4.  Enter the password (`P@ssword123`).
+
+### 6.2 Verifying the Session
+Once the desktop loads, verify the connection type:
+
+1.  Open **CMD**.
+2.  Type the following command:
+    ```powershell
+    whoami
+    ```
+    * *Expected Output:* `LABO\john.doe` (This confirms you are logged in via AD).
+3.  Check the logon server:
+    ```powershell
+    set l
+    ```
+    * Look for `LOGONSERVER=\\AD-SRV` (This confirms the specific Domain Controller that authenticated you).
+
+---
 
 
 ### oui ki
