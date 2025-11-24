@@ -1,3 +1,41 @@
+# Labo3‐Active Directory
+**Author** : Xavier Devis, Yann Vandermeulen, Arnaud Roquet
+**Date** : 24-11-25
+
+---
+
+## Introduction
+We will continue to build an Active Directory in this lab from our initial setup. The task involves connecting our two Proxmox servers to act as one entity and setting up shared storage to enable advanced features like live migration.
+
+## Infrastructure Overview
+Describe the network setup here. You can add a diagram image below:
+![Diagram Description](https://link-to-your-image.png)
+
+## Core Concepts
+### What is [Topic]?
+Explanation of the main topic.
+
+### The Importance of [Topic]
+Why are we learning this?
+
+## Definitions
+* **Term 1:** Definition of the term.
+* **Term 2:** Definition of the term.
+
+## Prerequisites
+* Requirement 1 (e.g., Disk space)
+* Requirement 2 (e.g., Previous lab completed)
+
+## Installation Steps
+### 1. Step Name
+Description of the first step.
+
+> **Note:** Use blockquotes like this for important extra information or warnings.
+
+![Screenshot Description](https://link-to-your-screenshot.png)
+
+
+
 ### oui ki
 
 <img width="2092" height="1540" alt="image" src="https://github.com/user-attachments/assets/46dfd824-748f-464e-9958-bbeefdffb789" />
