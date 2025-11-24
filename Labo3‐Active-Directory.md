@@ -9,7 +9,7 @@ We will continue to build an Active Directory in this lab from our initial setup
 
 ## Infrastructure Overview
 Describe the network setup here. You can add a diagram image below:
-![Diagram Description](https://link-to-your-image.png)
+![Diagram Description](https://github.com/user-attachments/assets/8248498c-2e84-4cf5-b882-b8b613bc5ab9)
 
 ## Core Concepts
 ### What is [Topic]?
