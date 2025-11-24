@@ -4,46 +4,118 @@
 
 ---
 
-## Introduction
-We will continue to build an Active Directory in this lab from our initial setup. The task involves connecting our two Proxmox servers to act as one entity and setting up shared storage to enable advanced features like live migration.
-
 ## Infrastructure Overview
 same as last time. we just replaced the VM by two VM windows server. One is domain controler and the other is client.
 ![Diagram Description](https://github.com/user-attachments/assets/8248498c-2e84-4cf5-b882-b8b613bc5ab9)
 
-## Core Concepts
+## 1. Introduction
+In this lab, we will build a functional Active Directory environment. This involves connecting two Windows Virtual Machines (one Server, one Client) on Proxmox, configuring them to communicate, and establishing a Domain.
 
 ### What is Active Directory?
-Active Directory (AD) is a directory service from Microsoft used to manage Windows domain networks. It acts as a central database, storing information about network resources like users, computers, printers, and groups. This service serves two main purposes:
+Active Directory (AD) is a Microsoft directory service used to manage Windows domain networks. It acts as a central database for resources (users, computers, printers).
+* **Authentication:** Proves who you are.
+* **Authorization:** Determines what you are allowed to do.
 
-* **Authentication:** Proves the identity of a user or computer.
-* **Authorization:** Determines what resources the user can access after logging in.
+### Key Terminology (FSMO Roles)
+* **Schema Master:** Manages the structure (schema) of the AD.
+* **Domain Naming Master:** Manages adding/removing domains in the forest.
+* **RID Master:** Assigns unique IDs to objects (Security Principals).
+* **PDC Emulator:** Handles password changes, time synchronization, and Group Policy (GPO) edits.
+* **Infrastructure Master:** Updates cross-domain object references.
 
-### The Importance of Active Directory
-Active Directory is used to establish centralized control over the entire network. It allows administrators to manage the infrastructure from one central location, effectively acting as the "brain" of the network.
+---
 
+## 2. Infrastructure & Prerequisites
 
-## Prerequisites
-Before starting the lab, we need to ensure there is enough storage space for the necessary ISO files. To do this, you can:
-* Remove existing ZFS storage space.
-* Create a directory on the hypervisor and define it as storage at the Datacenter level.
+### Storage Setup
+Before starting, ensure you have space for the ISOs and VMs.
+1.  **Clean up:** Remove unused ZFS storage if necessary.
+2.  **Provision:** Create a directory on the hypervisor and add it via Datacenter > Storage.
 
-## 1. Windows Installation
-We begin by installing two Virtual Machines on **Hypervisor 1 (hyps2201)**.
+### Network Topology
+We will use a specific VLAN to isolate our AD environment.
+* **Hypervisor:** hyps1201
+* **VLAN ID:** [Your VLAN ID, e.g., 60]
+* **Subnet:** `192.168.x.0/24` (Replace x with your assigned subnet)
 
-Both VMs will run **Windows Server**, but they will perform different roles:
-1. **Server:** Will act as the Domain Controller.
-2. **Client:** Will act as a standard workstation.
+| Machine Role | OS | IP Address | DNS Server |
+| :--- | :--- | :--- | :--- |
+| **DC-Server** | Windows Server 2019/2022 | `192.168.x.10` | `127.0.0.1` |
+| **Client** | Windows 10/11 | `192.168.x.20` | `192.168.x.10` |
 
-> **Note:** These two VMs must be located in **separate subnets**.
+> **Note:** The Client **MUST** use the Server's IP as its DNS server to find the Domain.
 
-## Installation Steps
-### 1. Step Name
-Description of the first step.
+---
 
-> **Note:** Use blockquotes like this for important extra information or warnings.
+## 3. Phase 1: Server Installation & Configuration
 
-![Screenshot Description](https://link-to-your-screenshot.png)
+### 3.1 VM Creation
+Create two VMs on Proxmox:
+1.  **Server VM:** Install Windows Server (Desktop Experience).
+2.  **Client VM:** Install Windows 10/11.
+*Ensure both VMs are on the created VLAN bridge.*
+
+### 3.2 Initial Server Config
+Before installing AD, prepare the server:
+1.  **Rename Computer:** Go to System Properties and rename the server to `AD-SRV` (or similar). **Restart**.
+2.  **Static IP:** Configure the Ethernet adapter with the static IP defined in the table above.
+
+### 3.3 Installing Active Directory Domain Services (AD DS)
+1.  Open **Server Manager**.
+2.  Click **Manage** > **Add Roles and Features**.
+3.  Click *Next* until you reach **Server Roles**.
+4.  Check **Active Directory Domain Services**.
+5.  Accept the required features and click **Next** through to **Install**.
+
+### 3.4 Promoting to Domain Controller
+Once installed, you will see a notification flag in Server Manager.
+1.  Click **"Promote this server to a domain controller"**.
+2.  Select **Add a new forest**.
+3.  **Root Domain Name:** Enter your domain (e.g., `labo.local` or `groupXX.he2b`).
+4.  **DSRM Password:** Set a strong password for recovery.
+5.  **DNS Options:** Ignore the warning "A delegation for this DNS server cannot be created" (this is normal for a new root).
+6.  **NetBIOS Name:** Accept the default (e.g., `LABO`).
+7.  **Paths:** Keep defaults for Database, Log files, and SYSVOL.
+8.  **Prerequisites Check:** Ensure it passes (green checkmark) and click **Install**.
+9.  The server will automatically reboot.
+
+---
+
+## 4. Phase 2: Organization (Users & OUs)
+
+After the reboot, log in as `ADMINISTRATOR` (Domain Admin).
+
+### 4.1 Create an Organizational Unit (OU)
+1.  Open **Active Directory Users and Computers** (via Tools).
+2.  Right-click your domain (`labo.local`) > **New** > **Organizational Unit**.
+3.  Name it `IT-Department` (or similar).
+
+### 4.2 Create a User
+1.  Right-click the new `IT-Department` OU > **New** > **User**.
+2.  **First Name:** John
+3.  **Logon Name:** `john.doe`
+4.  **Password:** Set a compliant password (e.g., `P@ssword123`).
+    * *Uncheck* "User must change password at next logon" for this lab.
+
+---
+
+## 5. Phase 3: Client Configuration & Joining
+
+Move to the **Client VM**.
+
+### 5.1 Network Configuration
+1.  Open Network Adapter settings.
+2.  Set the IPv4 configuration manually:
+    * **IP:** `192.168.x.20`
+    * **Subnet:** `255.255.255.0`
+    * **Gateway:** (Leave empty if no router, or use your gateway)
+    * **Preferred DNS:** `192.168.x.10` (**Crucial Step**: This points to your Server).
+
+### 5.2 Connectivity Test
+Open CMD and ping the server:
+```powershell
+ping 192.168.x.10
+ping labo.local
 
 
 
