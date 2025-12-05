@@ -98,3 +98,4 @@ Go to **Firewall > Rules** and select the interface where LibreNMS is located. A
 4. Click Add Device.
 
 If the pfSense rules are correctly configured, LibreNMS will automatically detect the operating system (Linux/Debian) and begin generating graphs for traffic, CPU, RAM, and more.
+
